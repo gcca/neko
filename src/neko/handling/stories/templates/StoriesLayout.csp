@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stories · neko</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css"
+        integrity="sha384-eKV1g4TuJg6HKh6NpeD4nBYsDSSw7LCI34rU2Cw/GuaGpvg9T3yOBNIWqlTjGdKM" crossorigin="anonymous">
+  <style>
+    html {
+      background: white;
+      color-scheme: light;
+    }
+    body {
+      max-width: 50rem;
+      margin: 0 auto;
+      padding-inline: 1rem;
+      font: 0.9375rem/1.45 system-ui, sans-serif;
+    }
+    header {
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--color-base-300, #ddd);
+      font-weight: 700;
+    }
+    main {
+      padding-block: 0.75rem 2rem;
+    }
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .list-row {
+      padding: 0.5rem 0;
+    }
+    .list-row::after {
+      inset-inline: 0;
+    }
+    .list-col-grow {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .list-col-grow h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .list-col-grow > * {
+      margin: 0;
+    }
+    .list-col-grow > * + * {
+      margin-block-start: 0.125rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="link link-hover" href="/">neko</a>
+  </header>
+  <main>
+    [[]]
+  </main>
+</body>
+</html>
