@@ -33,12 +33,12 @@ endif()
 add_library(neko_core STATIC src/neko/core/conf.cpp)
 target_include_directories(neko_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
-set(index_handler_source "${CMAKE_CURRENT_SOURCE_DIR}/src/handling/index/handlers.cpp")
+set(index_handler_source "${CMAKE_CURRENT_SOURCE_DIR}/src/neko/handling/index/handlers.cpp")
 # Link the index object directly so its automatic controller registration runs.
 add_library(neko_index_handlers OBJECT "${index_handler_source}")
 target_link_libraries(neko_index_handlers PUBLIC Drogon::Drogon)
 
-set(stories_dir "${CMAKE_CURRENT_SOURCE_DIR}/src/handling/stories")
+set(stories_dir "${CMAKE_CURRENT_SOURCE_DIR}/src/neko/handling/stories")
 set(stories_handler_source "${stories_dir}/handlers.cpp")
 set(stories_css "${CMAKE_CURRENT_BINARY_DIR}/assets/stories.css")
 
@@ -81,7 +81,7 @@ endif()
 
 if(BUILD_TESTING)
     find_package(GTest CONFIG REQUIRED)
-    add_executable(neko_tests src/handling/index/handlers-test.cc "${stories_dir}/handlers-test.cc")
+    add_executable(neko_tests src/neko/handling/index/handlers-test.cc "${stories_dir}/handlers-test.cc")
     target_link_libraries(neko_tests PRIVATE neko_index_handlers neko_stories_handlers neko_core GTest::gmock_main)
     target_compile_definitions(neko_tests PRIVATE NEKO_SCHEMA_PATH="${CMAKE_CURRENT_SOURCE_DIR}/db/schema.sql")
 
