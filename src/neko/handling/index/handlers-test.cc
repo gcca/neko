@@ -20,7 +20,7 @@ TEST(Neko, IndexRedirectsToStories) {
                           respond.AsStdFunction());
 }
 
-TEST(Neko, HealthcheckReturnsSunglassesEmoji) {
+TEST(Neko, HealthReturnsSunglassesEmoji) {
   testing::MockFunction<std::remove_reference_t<Respond>> respond;
   EXPECT_CALL(respond, Call(testing::NotNull()))
       .WillOnce([](const drogon::HttpResponsePtr &response) {
@@ -30,8 +30,7 @@ TEST(Neko, HealthcheckReturnsSunglassesEmoji) {
       });
 
   Handlers index;
-  index.Healthcheck(drogon::HttpRequest::newHttpRequest(),
-                    respond.AsStdFunction());
+  index.Health(drogon::HttpRequest::newHttpRequest(), respond.AsStdFunction());
 }
 
 } // namespace

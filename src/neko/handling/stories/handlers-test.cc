@@ -23,7 +23,7 @@ TEST(NekoRoutes, RegistersControllerPaths) {
   EXPECT_THAT(drogon::app().getHandlersInfo(),
               testing::UnorderedElementsAre(
                   FieldsAre("/", drogon::Get, _),
-                  FieldsAre("/healthcheck", drogon::Get, _),
+                  FieldsAre("/health", drogon::Get, _),
                   FieldsAre("/stories/list", drogon::Get, _),
                   FieldsAre("/stories/stories.css", drogon::Get, _)));
 }
