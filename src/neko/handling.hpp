@@ -6,6 +6,6 @@
 
 namespace neko::handling {
 
-using Respond = std::function<void(const drogon::HttpResponsePtr&)>;
+using Respond = std::function<void(const drogon::HttpResponsePtr &)>;
 
-}  // namespace neko::handling
+} // namespace neko::handling
