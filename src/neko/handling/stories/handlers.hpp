@@ -13,9 +13,8 @@ public:
   ADD_METHOD_TO(Stories::Stylesheet, "/stories/stories.css", drogon::Get);
   METHOD_LIST_END
 
-  void List(const drogon::HttpRequestPtr &request, Respond &&respond) const;
-  void Stylesheet(const drogon::HttpRequestPtr &request,
-                  Respond &&respond) const;
+  void List(Request request, Respond &&respond) const;
+  void Stylesheet(Request request, Respond &&respond) const;
 };
 
 } // namespace neko::handling::stories

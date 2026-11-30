@@ -8,19 +8,6 @@ option(NEKO_COVERAGE "Enable Clang source coverage for the handler tests" OFF)
 
 find_package(Drogon CONFIG REQUIRED)
 find_package(SQLite3 REQUIRED)
-find_package(absl CONFIG QUIET)
-
-if(NOT absl_FOUND)
-    include(FetchContent)
-    if(POLICY CMP0135)
-        cmake_policy(SET CMP0135 NEW)
-    endif()
-    FetchContent_Declare(absl
-        URL https://codeload.github.com/abseil/abseil-cpp/tar.gz/refs/tags/20260817.0
-        URL_HASH SHA256=f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d
-    )
-    FetchContent_MakeAvailable(absl)
-endif()
 
 if(TARGET SQLite3_lib)
     set(neko_sqlite SQLite3_lib)
@@ -69,9 +56,7 @@ target_compile_definitions(neko_stories_handlers PRIVATE NEKO_STORIES_CSS_PATH="
 drogon_create_views(neko_stories_handlers "${stories_dir}/templates" "${CMAKE_CURRENT_BINARY_DIR}/views")
 
 add_executable(neko src/neko.cc)
-target_link_libraries(neko PRIVATE
-    neko_index_handlers neko_stories_handlers neko_core absl::flags absl::flags_parse absl::flags_usage
-)
+target_link_libraries(neko PRIVATE neko_index_handlers neko_stories_handlers neko_core)
 add_dependencies(neko neko_stories_css)
 
 include(CTest)

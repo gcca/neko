@@ -13,10 +13,8 @@ public:
   ADD_METHOD_TO(Index::Healthcheck, "/healthcheck", drogon::Get);
   METHOD_LIST_END
 
-  void RedirectToStories(const drogon::HttpRequestPtr &request,
-                         Respond &&respond) const;
-  void Healthcheck(const drogon::HttpRequestPtr &request,
-                   Respond &&respond) const;
+  void RedirectToStories(Request request, Respond &&respond) const;
+  void Healthcheck(Request request, Respond &&respond) const;
 };
 
 } // namespace neko::handling::index

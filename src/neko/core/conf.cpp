@@ -6,10 +6,11 @@ namespace neko::core::conf {
 
 Settings settings;
 
-void Load() {
+const Settings &Load() {
   if (const char *dbPath = std::getenv("DBPATH"); dbPath && *dbPath) {
     settings.dbpath = dbPath;
   }
+  return settings;
 }
 
 } // namespace neko::core::conf
