@@ -6,15 +6,15 @@
 
 namespace neko::handling::stories {
 
-class Stories : public drogon::HttpController<Stories> {
+class Handlers : public drogon::HttpController<Handlers> {
 public:
   METHOD_LIST_BEGIN
-  ADD_METHOD_TO(Stories::List, "/stories/list", drogon::Get);
-  ADD_METHOD_TO(Stories::Stylesheet, "/stories/stories.css", drogon::Get);
+  ADD_METHOD_TO(Handlers::List, "/stories/list", drogon::Get);
+  ADD_METHOD_TO(Handlers::Stylesheet, "/stories/stories.css", drogon::Get);
   METHOD_LIST_END
 
-  void List(Request request, Respond &&respond) const;
-  void Stylesheet(Request request, Respond &&respond) const;
+  void List(Request request, Respond respond) const;
+  void Stylesheet(Request request, Respond respond) const;
 };
 
 } // namespace neko::handling::stories

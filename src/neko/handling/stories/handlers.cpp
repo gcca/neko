@@ -149,11 +149,11 @@ drogon::HttpResponsePtr StoriesResponse(const std::filesystem::path &dbPath) {
 
 } // namespace
 
-void Stories::List(Request, Respond &&respond) const {
+void Handlers::List(Request, Respond respond) const {
   respond(StoriesResponse(neko::core::conf::settings.dbpath));
 }
 
-void Stories::Stylesheet(Request, Respond &&respond) const {
+void Handlers::Stylesheet(Request, Respond respond) const {
   respond(drogon::HttpResponse::newFileResponse(NEKO_STORIES_CSS_PATH, "",
                                                 drogon::CT_TEXT_CSS));
 }

@@ -8,6 +8,6 @@
 namespace neko::handling {
 
 using Request = const drogon::HttpRequestPtr &;
-using Respond = std::function<void(const drogon::HttpResponsePtr &)>;
+using Respond = std::function<void(const drogon::HttpResponsePtr &)> &&;
 
 } // namespace neko::handling

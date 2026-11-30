@@ -68,10 +68,10 @@ protected:
   drogon::HttpResponsePtr ListResponse(const std::filesystem::path &dbPath) {
     neko::core::conf::settings.dbpath = dbPath.string();
     drogon::HttpResponsePtr response;
-    Stories{}.List(drogon::HttpRequest::newHttpRequest(),
-                   [&response](const drogon::HttpResponsePtr &value) {
-                     response = value;
-                   });
+    Handlers{}.List(drogon::HttpRequest::newHttpRequest(),
+                    [&response](const drogon::HttpResponsePtr &value) {
+                      response = value;
+                    });
     return response;
   }
 
