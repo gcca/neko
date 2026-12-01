@@ -1,46 +1,40 @@
 <!doctype html>
-<html lang="en" data-theme="corporate">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stories · neko</title>
-  <script>
-    const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
-    const setTheme = ({ matches }) => {
-      document.documentElement.dataset.theme = matches ? "dark" : "corporate";
-    };
-    setTheme(darkPreference);
-    darkPreference.addEventListener("change", setTheme);
-  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css"
         integrity="sha384-eKV1g4TuJg6HKh6NpeD4nBYsDSSw7LCI34rU2Cw/GuaGpvg9T3yOBNIWqlTjGdKM" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/theme/corporate.css"
-        integrity="sha384-noLUP7RwwINCJrJl9LfDikxBS6NRkZoR5XAXLvFOGsj0iBd9MecDBhh9o/iQSN6B" crossorigin="anonymous">
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
+    html {
+      background: white;
+      color-scheme: light;
     }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, sans-serif;
+      max-width: 50rem;
+      margin: 0 auto;
+      padding-inline: 1rem;
+      font: 0.9375rem/1.45 system-ui, sans-serif;
     }
-    .navbar, main {
-      max-width: 56rem;
-      margin-inline: auto;
+    header {
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--color-base-300, #ddd);
+      font-weight: 700;
     }
     main {
-      padding: 1rem;
-    }
-    h1 {
-      margin-block: 0 1rem;
-      font-size: 1.5rem;
-      font-weight: 600;
+      padding-block: 0.75rem 2rem;
     }
     .list {
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+    .list-row {
+      padding: 0.5rem 0;
+    }
+    .list-row::after {
+      inset-inline: 0;
     }
     .list-col-grow {
       min-width: 0;
@@ -54,15 +48,13 @@
       margin: 0;
     }
     .list-col-grow > * + * {
-      margin-block-start: 0.25rem;
+      margin-block-start: 0.125rem;
     }
   </style>
 </head>
-<body class="bg-base-200 text-base-content">
-  <header class="bg-base-100">
-    <nav class="navbar" aria-label="Main">
-      <a class="btn btn-ghost" href="/">neko</a>
-    </nav>
+<body>
+  <header>
+    <a class="link link-hover" href="/">neko</a>
   </header>
   <main>
     [[]]

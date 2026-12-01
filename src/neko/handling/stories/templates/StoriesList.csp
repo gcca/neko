@@ -9,13 +9,12 @@
         return drogon::HttpViewData::htmlTranslate(text);
     };
 %>
-<h1>Stories</h1>
 <%c++ if (unavailable) { %>
 <div class="alert" role="alert">Stories are temporarily unavailable.</div>
 <%c++ } else if (stories.empty()) { %>
 <p>No stories yet.</p>
 <%c++ } else { %>
-<ul class="list bg-base-100 rounded-box" role="list" aria-label="Stories">
+<ul class="list" role="list" aria-label="Stories">
   <%c++
     for (const auto& story : stories) {
         const auto title = story["title"].asString();
@@ -32,15 +31,17 @@
         {%escape(title)%}
         <%c++ } %>
       </h2>
+      <p class="text-base-content/70">
+        <small>
+          {%escape(story["submitter"].asString())%}
+          <%c++ if (!date.empty()) { %>
+          <span aria-hidden="true"> · </span><time datetime="{%date%}">{%date%}</time>
+          <%c++ } %>
+        </small>
+      </p>
       <%c++ if (!body.empty()) { %>
       <p>{%escape(body)%}</p>
       <%c++ } %>
-      <p class="text-base-content/70">
-        {%escape(story["submitter"].asString())%}
-        <%c++ if (!date.empty()) { %>
-        <span aria-hidden="true"> · </span><time datetime="{%date%}">{%date%}</time>
-        <%c++ } %>
-      </p>
     </article>
   </li>
   <%c++ } %>
