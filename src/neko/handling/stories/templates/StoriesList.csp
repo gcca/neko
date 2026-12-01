@@ -27,13 +27,13 @@
     <article class="list-col-grow min-w-0 wrap-anywhere">
       <h2 class="text-base leading-snug font-semibold">
         <%c++ if (!link.isNull()) { %>
-        <a class="link text-base-content decoration-primary underline-offset-3" href="{%escape(link.asString())%}">{%escape(title)%}</a>
+        <a class="link text-base-content decoration-(--color-primary) underline-offset-3" href="{%escape(link.asString())%}">{%escape(title)%}</a>
         <%c++ } else { %>
         {%escape(title)%}
         <%c++ } %>
       </h2>
       <%c++ if (!body.empty()) { %>
-      <p class="mt-1 text-sm leading-snug text-base-content/85">{%escape(body)%}</p>
+      <p class="mt-1 text-sm leading-snug text-(color:--color-base-content)/85">{%escape(body)%}</p>
       <%c++ } %>
       <p class="mt-1 text-xs text-base-content/70">
         {%escape(story["submitter"].asString())%}

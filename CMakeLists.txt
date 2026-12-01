@@ -27,23 +27,6 @@ target_link_libraries(neko_index_handlers PUBLIC Drogon::Drogon)
 
 set(stories_dir "${CMAKE_CURRENT_SOURCE_DIR}/src/neko/handling/stories")
 set(stories_handler_source "${stories_dir}/handlers.cpp")
-set(stories_css "${CMAKE_CURRENT_BINARY_DIR}/assets/stories.css")
-
-find_program(NPM_EXECUTABLE npm)
-if(NOT NPM_EXECUTABLE)
-    message(FATAL_ERROR "npm is required to build the story list stylesheet")
-endif()
-
-add_custom_command(
-    OUTPUT "${stories_css}"
-    COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/assets"
-    COMMAND "${NPM_EXECUTABLE}" run build:css -- --output "${stories_css}"
-    DEPENDS package.json package-lock.json "${stories_dir}/stories.css"
-            "${stories_dir}/templates/StoriesLayout.csp" "${stories_dir}/templates/StoriesList.csp"
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-    VERBATIM
-)
-add_custom_target(neko_stories_css DEPENDS "${stories_css}")
 
 # Keep the generated views' registration objects in both executables.
 add_library(neko_stories_handlers OBJECT "${stories_handler_source}")
@@ -52,12 +35,10 @@ target_link_libraries(neko_stories_handlers
     PRIVATE neko_core
 )
 target_include_directories(neko_stories_handlers PRIVATE "${stories_dir}")
-target_compile_definitions(neko_stories_handlers PRIVATE NEKO_STORIES_CSS_PATH="${stories_css}")
 drogon_create_views(neko_stories_handlers "${stories_dir}/templates" "${CMAKE_CURRENT_BINARY_DIR}/views")
 
 add_executable(neko src/neko.cc)
 target_link_libraries(neko PRIVATE neko_index_handlers neko_stories_handlers neko_core)
-add_dependencies(neko neko_stories_css)
 
 include(CTest)
 if(NEKO_COVERAGE AND NOT BUILD_TESTING)

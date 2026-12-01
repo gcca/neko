@@ -1,15 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="corporate">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stories · neko</title>
-  <link rel="stylesheet" href="/stories/stories.css">
+  <script>
+    const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+    const setTheme = ({ matches }) => {
+      document.documentElement.dataset.theme = matches ? "dark" : "corporate";
+    };
+    setTheme(darkPreference);
+    darkPreference.addEventListener("change", setTheme);
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css"
+        integrity="sha384-eKV1g4TuJg6HKh6NpeD4nBYsDSSw7LCI34rU2Cw/GuaGpvg9T3yOBNIWqlTjGdKM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/theme/corporate.css"
+        integrity="sha384-noLUP7RwwINCJrJl9LfDikxBS6NRkZoR5XAXLvFOGsj0iBd9MecDBhh9o/iQSN6B" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+          integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j" crossorigin="anonymous" defer></script>
 </head>
 <body class="min-h-screen bg-base-200 text-base-content">
   <header class="border-b border-base-300 bg-base-100">
     <nav class="navbar mx-auto min-h-14 max-w-4xl px-4 sm:px-8" aria-label="Main">
-      <a class="link link-hover text-lg font-bold tracking-tight" href="/stories/list">neko</a>
+      <a class="link link-hover text-lg font-bold tracking-tight" href="/">neko</a>
     </nav>
   </header>
   <main class="mx-auto max-w-4xl px-4 py-6 sm:px-8 sm:py-8">
